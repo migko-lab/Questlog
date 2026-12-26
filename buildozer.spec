@@ -16,7 +16,7 @@ android.build_tools_version = 37.0.0
 android.skip_update = True
 android.accept_sdk_license = True
 
-p4a.branch = master
+p4a.branch = develop
 
 [buildozer]
 log_level = 2
