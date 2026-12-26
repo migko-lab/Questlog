@@ -38,6 +38,8 @@ jobs:
             chmod +x "$SDK/cmdline-tools/latest/bin/sdkmanager"
           fi
           yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" "build-tools;37.0.0"
+          ln -sfn "$SDK/cmdline-tools/latest" "$SDK/tools"
+          ls -la "$SDK/tools/bin/sdkmanager"
           ls -la "$SDK/build-tools/37.0.0/aidl"
 
       - name: Build APK
