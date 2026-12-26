@@ -11,7 +11,7 @@ requirements = python3,kivy==2.3.0,Cython==0.29.36
 android.api = 33
 android.minapi = 24
 android.ndk_api = 24
-android.ndk = 28c
+android.ndk = 25b
 android.archs = arm64-v8a,armeabi-v7a
 android.build_tools_version = 37.0.0
 android.skip_update = True
