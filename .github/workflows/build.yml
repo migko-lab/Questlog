@@ -27,6 +27,7 @@ jobs:
         run: |
           pip install buildozer==1.6.0
           pip install Cython==0.29.36
+          pip install sh==1.14.3
 
       - name: Install Android SDK components
         run: |
@@ -47,6 +48,7 @@ jobs:
       - name: Clean old build cache
         run: |
           rm -rf .buildozer
+          rm -rf ~/.buildozer
 
       - name: Build APK
         run: buildozer -v android debug
