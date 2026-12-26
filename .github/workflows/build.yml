@@ -12,10 +12,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Python
+      - name: Setup Python 3.11
         uses: actions/setup-python@v5
         with:
-          python-version: '3.14'
+          python-version: '3.11'
 
       - name: Install system dependencies
         run: |
@@ -46,7 +46,7 @@ jobs:
           ln -sfn "$SDK/cmdline-tools/latest" "$SDK/tools"
           ls -la "$SDK/build-tools/37.0.0/aidl"
 
-      - name: Force p4a branch
+      - name: Force p4a v2024.01.21
         run: |
           P4A_DIR="$HOME/.buildozer/android/platform/python-for-android"
           rm -rf "$P4A_DIR"
