@@ -7,7 +7,8 @@ source.include_exts = py,png,jpg,jpeg,json
 version = 1.0
 
 # Зависимости
-requirements = python3,kivy==2.3.0,Cython==0.29.33
+requirements = python3,kivy==2.3.0,Cython==0.29.36
+p4a.branch = v2024.01.21
 
 # Android настройки
 android.api = 33
