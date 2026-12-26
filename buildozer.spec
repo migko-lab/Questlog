@@ -1,4 +1,7 @@
 [app]
+android.build_tools_version = 37.0.0
+android.skip_update = True
+android.accept_sdk_license = True
 title = QuestLog
 package.name = questlog
 package.domain = com.yourname
