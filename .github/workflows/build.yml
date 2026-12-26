@@ -53,6 +53,9 @@ jobs:
           git clone --branch v2024.01.21 --depth 1 https://github.com/kivy/python-for-android.git "$P4A_DIR"
 
       - name: Build APK
+        env:
+          CFLAGS: "-Wno-error=unterminated-string-initialization -Wno-error"
+          CXXFLAGS: "-Wno-error=unterminated-string-initialization -Wno-error"
         run: buildozer -v android debug
 
       - name: Upload APK
