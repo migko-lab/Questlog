@@ -33,11 +33,16 @@ jobs:
           mkdir -p "$SDK"
           if [ ! -f "$SDK/tools/bin/sdkmanager" ]; then
             mkdir -p "$SDK/tools"
-            curl -sL https://dl.google.com/android/repository/commandlinetools-linux-6514223_latest.zip -o /tmp/cmdline.zip
+            curl -sL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdline.zip
             unzip -q /tmp/cmdline.zip -d /tmp/cmdline
             mv /tmp/cmdline/cmdline-tools/* "$SDK/tools/"
+            chmod +x "$SDK/tools/bin/sdkmanager"
           fi
           yes | "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" "build-tools;37.0.0"
+
+      - name: Clean old SDK cache
+        run: |
+          rm -rf ~/.buildozer/android/platform/android-sdk/ndk || true
 
       - name: Build APK
         run: buildozer -v android debug
