@@ -7,7 +7,6 @@ source.include_exts = py,png,jpg,jpeg,json
 version = 1.0
 
 requirements = python3,kivy==2.4.0
-p4a.branch = master
 
 android.api = 33
 android.minapi = 24
@@ -17,7 +16,7 @@ android.build_tools_version = 37.0.0
 android.skip_update = True
 android.accept_sdk_license = True
 
-p4a.branch = v2024.01.21
+p4a.branch = master
 
 [buildozer]
 log_level = 2
