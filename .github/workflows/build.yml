@@ -27,15 +27,9 @@ jobs:
         run: |
           pip install --upgrade cython==0.29.33 buildozer
 
-      - name: Install stable build-tools
+      - name: Clean old SDK cache
         run: |
-          SDK="$HOME/.buildozer/android/platform/android-sdk"
-          mkdir -p "$SDK"
-          yes | "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" "build-tools;37.0.0" || true
-
-      - name: Disable Buildozer SDK update
-        run: |
-          echo "android.skip_update = True" >> buildozer.spec
+          rm -rf ~/.buildozer/android/platform/android-sdk || true
 
       - name: Build APK
         run: buildozer -v android debug
