@@ -6,7 +6,7 @@ source.dir = .
 source.include_exts = py,png,jpg,jpeg,json
 version = 1.0
 
-requirements = python3,kivy==2.4.0
+requirements = python3,kivy==2.4.0,openssl==1.1.1w
 
 android.api = 33
 android.minapi = 24
