@@ -6,7 +6,7 @@ source.dir = .
 source.include_exts = py,png,jpg,jpeg,json
 version = 1.0
 
-requirements = python3,kivy==2.3.0,Cython==0.29.36,liblzma
+requirements = python3,kivy==2.3.0,Cython==0.29.36
 
 android.api = 33
 android.minapi = 24
@@ -16,9 +16,9 @@ android.archs = arm64-v8a,armeabi-v7a
 android.build_tools_version = 37.0.0
 android.skip_update = True
 android.accept_sdk_license = True
-android.blacklist_sdl2_modules = sensor
 
 p4a.branch = v2024.01.21
+p4a.patches = disable_lzma.patch
 
 [buildozer]
 log_level = 2
