@@ -23,9 +23,10 @@ jobs:
           sudo apt install -y git zip unzip openjdk-17-jdk autoconf libtool pkg-config \
             zlib1g-dev libncurses5-dev libncursesw5-dev cmake libffi-dev libssl-dev
 
-      - name: Install buildozer
+      - name: Install buildozer and Cython
         run: |
-          pip install --upgrade cython==0.29.33 buildozer
+          pip install buildozer==1.6.0
+          pip install Cython==0.29.36
 
       - name: Install Android SDK components
         run: |
@@ -42,8 +43,10 @@ jobs:
             "platforms;android-33" \
             "platform-tools"
           ln -sfn "$SDK/cmdline-tools/latest" "$SDK/tools"
-          ls -la "$SDK/platforms/android-33"
-          ls -la "$SDK/build-tools/37.0.0/aidl"
+
+      - name: Clean old build cache
+        run: |
+          rm -rf .buildozer
 
       - name: Build APK
         run: buildozer -v android debug
