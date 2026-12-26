@@ -44,11 +44,7 @@ jobs:
             "platforms;android-33" \
             "platform-tools"
           ln -sfn "$SDK/cmdline-tools/latest" "$SDK/tools"
-
-      - name: Clean old build cache
-        run: |
-          rm -rf .buildozer
-          rm -rf ~/.buildozer
+          ls -la "$SDK/build-tools/37.0.0/aidl"
 
       - name: Build APK
         run: buildozer -v android debug
