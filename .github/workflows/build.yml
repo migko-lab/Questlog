@@ -46,6 +46,12 @@ jobs:
           ln -sfn "$SDK/cmdline-tools/latest" "$SDK/tools"
           ls -la "$SDK/build-tools/37.0.0/aidl"
 
+      - name: Force p4a branch
+        run: |
+          P4A_DIR="$HOME/.buildozer/android/platform/python-for-android"
+          rm -rf "$P4A_DIR"
+          git clone --branch v2024.01.21 --depth 1 https://github.com/kivy/python-for-android.git "$P4A_DIR"
+
       - name: Build APK
         run: buildozer -v android debug
 
