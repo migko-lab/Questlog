@@ -27,20 +27,6 @@ jobs:
         run: |
           pip install --upgrade cython==0.29.33 buildozer
 
-      - name: Install stable build-tools
-        run: |
-          SDK="$HOME/.buildozer/android/platform/android-sdk"
-          mkdir -p "$SDK"
-          if [ ! -f "$SDK/tools/bin/sdkmanager" ]; then
-            mkdir -p "$SDK/tools"
-            curl -sL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdline.zip
-            unzip -q /tmp/cmdline.zip -d /tmp/cmdline
-            mv /tmp/cmdline/cmdline-tools/* "$SDK/tools/"
-            chmod +x "$SDK/tools/bin/sdkmanager"
-          fi
-          yes | "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" "build-tools;37.0.0"
-          ls -la "$SDK/build-tools/37.0.0/aidl"
-
       - name: Build APK
         run: buildozer -v android debug
 
