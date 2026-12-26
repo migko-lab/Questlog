@@ -48,6 +48,11 @@ jobs:
           ln -sfn "$SDK/cmdline-tools/latest" "$SDK/tools"
           ls -la "$SDK/build-tools/37.0.0/aidl"
 
+      - name: Clean old NDK
+        run: |
+          rm -rf "$HOME/.buildozer/android/platform/android-ndk-r25b"
+          rm -rf "$HOME/.buildozer/android/platform/android-ndk-r28c"
+
       - name: Force p4a v2024.01.21
         run: |
           P4A_DIR="$HOME/.buildozer/android/platform/python-for-android"
